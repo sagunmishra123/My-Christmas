@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Lumière de Noël — A luxury interactive Christmas experience featuring winter wonderland storytelling, 3D festive keepsakes, interactive gifts, and GSAP choreography."
+  />
+  <meta name="theme-color" content="#050b1a" />
+  <title>Lumière de Noël — Let the Magic of Christmas Begin</title>
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body class="is-loading">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Shared SVG Linear Gradients -->
+  <svg class="sr-only" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <linearGradient id="divider-gold-frost" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#9ed4ff" stop-opacity="0" />
+        <stop offset="30%" stop-color="#9ed4ff" stop-opacity="0.65" />
+        <stop offset="50%" stop-color="#fff0b8" stop-opacity="1" />
+        <stop offset="70%" stop-color="#9ed4ff" stop-opacity="0.65" />
+        <stop offset="100%" stop-color="#9ed4ff" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="tree-gold-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff0b8" />
+        <stop offset="50%" stop-color="#f2cb6d" />
+        <stop offset="100%" stop-color="#9ed4ff" />
+      </linearGradient>
+      <linearGradient id="tree-pine-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#17493d" stop-opacity="0.72" />
+        <stop offset="65%" stop-color="#0a2538" stop-opacity="0.88" />
+        <stop offset="100%" stop-color="#050e22" stop-opacity="0.95" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Loading Screen with Animated Christmas Star -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading Christmas experience">
+    <div class="preloader__inner">
+      <div class="preloader__halo" aria-hidden="true"></div>
+      <svg class="preloader__star-svg" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="preloader__orbit" cx="60" cy="60" r="48" />
+        <path
+          class="preloader__star-path"
+          d="M60 8 L69 44 L104 34 L76 58 L112 60 L76 64 L104 86 L69 76 L60 112 L51 76 L16 86 L44 64 L8 60 L44 58 L16 34 L51 44 Z"
+        />
+      </svg>
+      <p class="preloader__brand">Lumière de Noël</p>
+      <div class="preloader__progress-wrap">
+        <div class="preloader__track">
+          <div id="preloader-bar" class="preloader__bar"></div>
+        </div>
+        <span id="preloader-percent" class="preloader__percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Atmospheric Layers -->
+  <div class="ambient-aurora" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Desktop Cursor -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <div id="cursor-ring" class="cursor-ring">
+      <span id="cursor-label" class="cursor-ring__label"></span>
+    </div>
+    <svg id="cursor-star" class="cursor-star" viewBox="0 0 24 24">
+      <path
+        fill="#fff0b8"
+        d="M12 0 L14.8 9.2 L24 12 L14.8 14.8 L12 24 L9.2 14.8 L0 12 L9.2 9.2 Z"
+      />
+    </svg>
+  </div>
+
+  <!-- Fixed Site Header -->
+  <header id="site-header" class="site-header">
+    <div class="site-header__inner">
+      <a href="#hero" class="brand-mark" data-scroll-to="#hero">
+        <svg class="brand-mark__emblem" viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M16 2 L19.2 12.8 L30 16 L19.2 19.2 L16 30 L12.8 19.2 L2 16 L12.8 12.8 Z"
+          />
+        </svg>
+        <span>Lumière de Noël</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary sections">
+        <a href="#story" class="site-nav__link" data-scroll-to="#story">Story</a>
+        <a href="#collection" class="site-nav__link" data-scroll-to="#collection">Collection</a>
+        <a href="#experience" class="site-nav__link" data-scroll-to="#experience">Experience</a>
+        <a href="#countdown" class="site-nav__link" data-scroll-to="#countdown">Countdown</a>
+        <a href="#celebration" class="site-nav__link" data-scroll-to="#celebration">Celebrate</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          id="sound-toggle"
+          class="pill-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle festive bell chimes"
+        >
+          <span class="pill-toggle__dot" aria-hidden="true"></span>
+          <span class="pill-toggle__text">Chimes</span>
+        </button>
+
+        <button
+          id="menu-btn"
+          class="menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8" />
+            <line x1="4" y1="16" x2="20" y2="16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <button id="drawer-close" class="mobile-drawer__close" type="button" aria-label="Close navigation menu">
+      &times;
+    </button>
+    <a href="#hero" class="mobile-drawer__link" data-scroll-to="#hero">Home</a>
+    <a href="#story" class="mobile-drawer__link" data-scroll-to="#story">Story</a>
+    <a href="#collection" class="mobile-drawer__link" data-scroll-to="#collection">Collection</a>
+    <a href="#experience" class="mobile-drawer__link" data-scroll-to="#experience">Experience</a>
+    <a href="#countdown" class="mobile-drawer__link" data-scroll-to="#countdown">Countdown</a>
+    <a href="#celebration" class="mobile-drawer__link" data-scroll-to="#celebration">Celebrate</a>
+  </div>
+
+  <!-- Desktop Side Constellation Progress Rail -->
+  <nav class="constellation-rail" aria-label="Section progress navigation">
+    <a href="#hero" class="constellation-rail__item is-active" data-section="hero" data-scroll-to="#hero">
+      <span class="constellation-rail__label">Prelude</span>
+      <span class="constellation-rail__node"></span>
+    </a>
+    <a href="#story" class="constellation-rail__item" data-section="story" data-scroll-to="#story">
+      <span class="constellation-rail__label">Story</span>
+      <span class="constellation-rail__node"></span>
+    </a>
+    <a href="#collection" class="constellation-rail__item" data-section="collection" data-scroll-to="#collection">
+      <span class="constellation-rail__label">Collection</span>
+      <span class="constellation-rail__node"></span>
+    </a>
+    <a href="#experience" class="constellation-rail__item" data-section="experience" data-scroll-to="#experience">
+      <span class="constellation-rail__label">Gifts</span>
+      <span class="constellation-rail__node"></span>
+    </a>
+    <a href="#countdown" class="constellation-rail__item" data-section="countdown" data-scroll-to="#countdown">
+      <span class="constellation-rail__label">Countdown</span>
+      <span class="constellation-rail__node"></span>
+    </a>
+    <a href="#celebration" class="constellation-rail__item" data-section="celebration" data-scroll-to="#celebration">
+      <span class="constellation-rail__label">Finale</span>
+      <span class="constellation-rail__node"></span>
+    </a>
+  </nav>
+
+  <!-- Main Experience Content -->
+  <main id="main-content">
+
+    <!-- ================================================================
+         SECTION 1: CINEMATIC HERO SECTION
+         ================================================================ -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="hero__backdrop">
+        <img
+          src="assets/hero-wonderland.webp"
+          alt="Snow-covered alpine pine forest and stone balustrade lit by golden Christmas lights beneath a midnight sky"
+          width="1376"
+          height="768"
+          class="hero__bg-img"
+          fetchpriority="high"
+        />
+        <div class="hero__vignette" aria-hidden="true"></div>
+      </div>
+
+      <!-- Floating Decorative Stars & Interactive Hero Ornaments -->
+      <div class="hero__ornaments" aria-hidden="false">
+        <button
+          type="button"
+          class="hanging-ornament hanging-ornament--crimson"
+          data-note="523.25"
+          data-cursor-label="Chime"
+          aria-label="Chime crimson crystal ornament"
+        >
+          <span class="hanging-ornament__thread"></span>
+          <span class="hanging-ornament__cap"></span>
+          <span class="hanging-ornament__sphere">
+            <span class="hanging-ornament__star"></span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="hanging-ornament hanging-ornament--gold"
+          data-note="659.25"
+          data-cursor-label="Chime"
+          aria-label="Chime golden star ornament"
+        >
+          <span class="hanging-ornament__thread"></span>
+          <span class="hanging-ornament__cap"></span>
+          <span class="hanging-ornament__sphere">
+            <span class="hanging-ornament__star"></span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="hanging-ornament hanging-ornament--ice"
+          data-note="783.99"
+          data-cursor-label="Chime"
+          aria-label="Chime frosted sapphire ornament"
+        >
+          <span class="hanging-ornament__thread"></span>
+          <span class="hanging-ornament__cap"></span>
+          <span class="hanging-ornament__sphere">
+            <span class="hanging-ornament__star"></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="container hero__layout">
+        <div class="hero__content">
+          <p class="eyebrow hero__eyebrow">Solstice Atelier &middot; Midnight Edition</p>
+          <h1 id="hero-title" class="hero__title" data-split="words">
+            LET THE <em>MAGIC</em> OF CHRISTMAS BEGIN
+          </h1>
+          <p class="hero__subtitle">
+            Step into a nocturnal winter wonderland of softly drifting snow, warm golden starlight,
+            and hand-crafted holiday enchantment.
+          </p>
+          <div class="hero__actions">
+            <button
+              type="button"
+              class="btn-magnetic btn-magnetic--gold"
+              data-scroll-to="#story"
+              data-cursor-label="Explore"
+            >
+              <span class="btn-magnetic__inner">
+                <span>EXPLORE THE MAGIC</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </span>
+            </button>
+            <a
+              href="#experience"
+              class="hero__ghost-link"
+              data-scroll-to="#experience"
+              data-cursor-label="Unwrap"
+            >
+              <span>Unwrap a Gift</span>
+              <span class="hero__ghost-dot" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Luminous Animated SVG Christmas Tree -->
+        <div class="hero__tree-stage" aria-hidden="true">
+          <div class="hero__tree-aura"></div>
+          <svg class="hero-tree-svg" viewBox="0 0 420 520" fill="none">
+            <!-- Soft Snow Pedestal -->
+            <ellipse cx="210" cy="482" rx="135" ry="18" fill="rgba(158, 212, 255, 0.14)" />
+            <ellipse cx="210" cy="480" rx="88" ry="10" fill="rgba(242, 203, 109, 0.16)" />
+
+            <!-- Tree Trunk -->
+            <rect x="195" y="425" width="30" height="52" rx="4" fill="#3a231b" stroke="rgba(242,203,109,0.35)" stroke-width="1" />
+
+            <!-- Layered Pine Tiers -->
+            <path
+              class="tree-contour"
+              d="M210 74 L268 175 L242 170 L306 268 L272 260 L345 366 L296 356 L364 434 Q210 450 56 434 L124 356 L75 366 L148 260 L114 268 L178 170 L152 175 Z"
+              fill="url(#tree-pine-fill)"
+              stroke="url(#tree-gold-stroke)"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+
+            <!-- Luminous Spiral Garlands -->
+            <path
+              class="tree-garland"
+              d="M174 148 Q214 176 252 158 M142 224 Q210 264 282 232 M108 308 Q210 356 318 318 M84 392 Q210 434 344 398"
+              stroke="#f2cb6d"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-dasharray="4 7"
+            />
+
+            <!-- Glowing Fairy Light Bulbs -->
+            <g class="tree-lights">
+              <circle class="tree-bulb tree-bulb--gold" cx="210" cy="126" r="4.5" />
+              <circle class="tree-bulb tree-bulb--ice" cx="185" cy="176" r="4" />
+              <circle class="tree-bulb tree-bulb--crimson" cx="238" cy="182" r="5" />
+              <circle class="tree-bulb tree-bulb--gold" cx="155" cy="236" r="4.5" />
+              <circle class="tree-bulb tree-bulb--ice" cx="212" cy="248" r="5.5" />
+              <circle class="tree-bulb tree-bulb--gold" cx="268" cy="240" r="4.5" />
+              <circle class="tree-bulb tree-bulb--crimson" cx="128" cy="316" r="5.5" />
+              <circle class="tree-bulb tree-bulb--gold" cx="186" cy="328" r="4.8" />
+              <circle class="tree-bulb tree-bulb--ice" cx="246" cy="324" r="5" />
+              <circle class="tree-bulb tree-bulb--crimson" cx="298" cy="318" r="4.5" />
+              <circle class="tree-bulb tree-bulb--gold" cx="102" cy="402" r="5.5" />
+              <circle class="tree-bulb tree-bulb--ice" cx="164" cy="410" r="5" />
+              <circle class="tree-bulb tree-bulb--crimson" cx="222" cy="404" r="6" />
+              <circle class="tree-bulb tree-bulb--gold" cx="278" cy="408" r="5" />
+              <circle class="tree-bulb tree-bulb--ice" cx="328" cy="400" r="4.5" />
+            </g>
+
+            <!-- Star Topper -->
+            <g class="tree-topper">
+              <circle cx="210" cy="54" r="24" fill="rgba(255, 240, 184, 0.16)" />
+              <path
+                d="M210 22 L217 44 L239 44 L221 57 L228 79 L210 66 L192 79 L199 57 L181 44 L203 44 Z"
+                fill="#fff0b8"
+                stroke="#f2cb6d"
+                stroke-width="1.2"
+              />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Custom Scroll Indicator -->
+      <a href="#story" class="scroll-cue" data-scroll-to="#story" aria-label="Scroll to Story section">
+        <span class="scroll-cue__text">Scroll to Unwrap</span>
+        <span class="scroll-cue__line" aria-hidden="true">
+          <span class="scroll-cue__spark"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- Animated SVG Constellation Divider -->
+    <div class="section-divider" aria-hidden="true">
+      <svg class="section-divider__svg" viewBox="0 0 760 46">
+        <path class="section-divider__path" d="M12 23 Q190 4 380 23 T748 23" />
+        <path class="section-divider__star" d="M380 8 L383.5 19.5 L395 23 L383.5 26.5 L380 38 L376.5 26.5 L365 23 L376.5 19.5 Z" />
+      </svg>
+    </div>
+
+    <!-- ================================================================
+         SECTION 2: CHRISTMAS MAGIC STORY (Split-Screen + Clip-Path)
+         ================================================================ -->
+    <section id="story" class="story section-pad" aria-labelledby="story-title">
+      <div class="container story__grid">
+        <div class="story__visual">
+          <div class="story__frame" data-clip-reveal>
+            <img
+              src="assets/story-hearth.webp"
+              alt="Frost-edged Gothic arch window looking out over snow-lit pines with a glowing brass candle, velvet ribbon, and glass ornaments"
+              width="896"
+              height="1200"
+              loading="lazy"
+              class="story__img"
+            />
+            <div class="story__frame-tint" aria-hidden="true"></div>
+          </div>
+          <aside class="story__caption-card glass-panel" aria-label="Chapter note">
+            <span class="story__caption-tag">Chapter I &middot; Nocturne</span>
+            <p class="story__caption-text">
+              Where midnight frost softens against amber candlelight and quiet winter stillness.
+            </p>
+          </aside>
+        </div>
+
+        <div class="story__content">
+          <p class="eyebrow">The Winter Chronicle</p>
+          <h2 id="story-title" class="section-heading story__heading" data-split="words">
+            A SEASON FULL OF <em>WONDER</em>
+          </h2>
+          <p class="story__lead">
+            Every December, the quietest hours after dusk transform the world into a living
+            snowglobe—silver frost tracing frosted panes, cedar boughs scenting the crisp air, and
+            golden lights flickering like captured stars.
+          </p>
+          <p class="story__body">
+            Born from timeless European winter ateliers, our holiday sanctuary celebrates unhurried
+            craft, luminous glasswork, and the shared rituals that turn cold midnight skies into
+            unforgettable warmth.
+          </p>
+
+          <ul class="story__pillars">
+            <li class="story__pillar glass-panel">
+              <span class="story__pillar-num">01</span>
+              <div>
+                <h3 class="story__pillar-title">Luminous Craftsmanship</h3>
+                <p class="story__pillar-desc">Hand-blown glass baubles and brushed brass lanterns shaped to catch every shimmer.</p>
+              </div>
+            </li>
+            <li class="story__pillar glass-panel">
+              <span class="story__pillar-num">02</span>
+              <div>
+                <h3 class="story__pillar-title">Frosted Alpine Reverie</h3>
+                <p class="story__pillar-desc">Silver-tipped evergreens and icy sapphire glazes echoing silent snowfalls.</p>
+              </div>
+            </li>
+            <li class="story__pillar glass-panel">
+              <span class="story__pillar-num">03</span>
+              <div>
+                <h3 class="story__pillar-title">Heirloom Warmth</h3>
+                <p class="story__pillar-desc">Velvet crimson ribbons and keepsake parcels meant to be cherished for decades.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated SVG Constellation Divider -->
+    <div class="section-divider" aria-hidden="true">
+      <svg class="section-divider__svg" viewBox="0 0 760 46">
+        <path class="section-divider__path" d="M12 23 Q190 42 380 23 T748 23" />
+        <path class="section-divider__star" d="M380 8 L383.5 19.5 L395 23 L383.5 26.5 L380 38 L376.5 26.5 L365 23 L376.5 19.5 Z" />
+      </svg>
+    </div>
+
+    <!-- ================================================================
+         SECTION 3: MAGICAL CHRISTMAS COLLECTION (Pinned Horizontal Gallery)
+         ================================================================ -->
+    <section id="collection" class="collection" aria-labelledby="collection-title">
+      <div class="collection__sticky">
+        <div class="container collection__header">
+          <div>
+            <p class="eyebrow">Curated Holiday Atelier</p>
+            <h2 id="collection-title" class="section-heading collection__heading" data-split="words">
+              THE MAGICAL <em>COLLECTION</em>
+            </h2>
+          </div>
+          <div class="collection__meta">
+            <span id="collection-counter" class="collection__counter">01 / 06</span>
+            <div class="collection__progress-track" aria-hidden="true">
+              <div id="collection-progress-bar" class="collection__progress-bar"></div>
+            </div>
+            <p class="collection__hint">Scroll to glide through pieces &middot; Hover for 3D depth</p>
+          </div>
+        </div>
+
+        <div class="collection__viewport">
+          <div id="collection-track" class="collection__track">
+            <!-- Card 1 -->
+            <article class="collect-card" data-tilt-card data-cursor-label="Inspect" data-piece="0">
+              <div class="collect-card__glare" aria-hidden="true"></div>
+              <div class="collect-card__media">
+                <img
+                  src="assets/col-tree.webp"
+                  alt="Artisanal snow-frosted miniature silver fir tree with crystal icicles and warm fairy lights"
+                  width="896"
+                  height="1200"
+                  loading="lazy"
+                  class="collect-card__img"
+                />
+                <span class="collect-card__badge">Edition 01</span>
+              </div>
+              <div class="collect-card__body">
+                <span class="collect-card__category">Botanical Sculpture</span>
+                <h3 class="collect-card__title">The Celestial Fir</h3>
+                <p class="collect-card__desc">Snow-frosted silver spruce dressed in crystal icicles &amp; warm starlight.</p>
+                <button type="button" class="collect-card__cta" data-open-piece="0">
+                  <span>Discover Piece</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="collect-card" data-tilt-card data-cursor-label="Inspect" data-piece="1">
+              <div class="collect-card__glare" aria-hidden="true"></div>
+              <div class="collect-card__media">
+                <img
+                  src="assets/col-ornaments.webp"
+                  alt="Trio of hand-blown glass ornaments in frosted sapphire, crimson gold-star lacquer, and crystal"
+                  width="896"
+                  height="1200"
+                  loading="lazy"
+                  class="collect-card__img"
+                />
+                <span class="collect-card__badge">Edition 02</span>
+              </div>
+              <div class="collect-card__body">
+                <span class="collect-card__category">Glassware</span>
+                <h3 class="collect-card__title">Venetian Starlight Baubles</h3>
+                <p class="collect-card__desc">Mouth-blown frosted sapphire, crimson lacquer &amp; 24k gold-leaf stars.</p>
+                <button type="button" class="collect-card__cta" data-open-piece="1">
+                  <span>Discover Piece</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="collect-card" data-tilt-card data-cursor-label="Inspect" data-piece="2">
+              <div class="collect-card__glare" aria-hidden="true"></div>
+              <div class="collect-card__media">
+                <img
+                  src="assets/col-gifts.webp"
+                  alt="Stacked crimson velvet and midnight silk Christmas gift boxes tied with champagne gold ribbons"
+                  width="896"
+                  height="1200"
+                  loading="lazy"
+                  class="collect-card__img"
+                />
+                <span class="collect-card__badge">Edition 03</span>
+              </div>
+              <div class="collect-card__body">
+                <span class="collect-card__category">Signature Gifting</span>
+                <h3 class="collect-card__title">Royal Velvet Coffrets</h3>
+                <p class="collect-card__desc">Plush crimson &amp; midnight-silk gift towers tied in champagne satin.</p>
+                <button type="button" class="collect-card__cta" data-open-piece="2">
+                  <span>Discover Piece</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="collect-card" data-tilt-card data-cursor-label="Inspect" data-piece="3">
+              <div class="collect-card__glare" aria-hidden="true"></div>
+              <div class="collect-card__media">
+                <img
+                  src="assets/col-lantern.webp"
+                  alt="Sculpted brushed-brass Christmas lantern glowing warmly beside frost and cedar sprigs"
+                  width="896"
+                  height="1200"
+                  loading="lazy"
+                  class="collect-card__img"
+                />
+                <span class="collect-card__badge">Edition 04</span>
+              </div>
+              <div class="collect-card__body">
+                <span class="collect-card__category">Luminary</span>
+                <h3 class="collect-card__title">Solstice Brass Lantern</h3>
+                <p class="collect-card__desc">Filigree brushed-brass hearth lantern casting honeyed amber shadows.</p>
+                <button type="button" class="collect-card__cta" data-open-piece="3">
+                  <span>Discover Piece</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="collect-card" data-tilt-card data-cursor-label="Inspect" data-piece="4">
+              <div class="collect-card__glare" aria-hidden="true"></div>
+              <div class="collect-card__media">
+                <img
+                  src="assets/col-snowglobe.webp"
+                  alt="Crystal glass snowglobe enclosing a glowing snow-covered alpine chalet on a fluted bronze base"
+                  width="896"
+                  height="1200"
+                  loading="lazy"
+                  class="collect-card__img"
+                />
+                <span class="collect-card__badge">Edition 05</span>
+              </div>
+              <div class="collect-card__body">
+                <span class="collect-card__category">Keepsake</span>
+                <h3 class="collect-card__title">Atelier Snowglobe</h3>
+                <p class="collect-card__desc">Optical crystal dome harboring a warm-lit chalet amidst silver snow.</p>
+                <button type="button" class="collect-card__cta" data-open-piece="4">
+                  <span>Discover Piece</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article class="collect-card" data-tilt-card data-cursor-label="Inspect" data-piece="5">
+              <div class="collect-card__glare" aria-hidden="true"></div>
+              <div class="collect-card__media">
+                <img
+                  src="assets/col-wreath.webp"
+                  alt="Winter evergreen wreath with frosted eucalyptus, gilded pinecones, crimson velvet bow, and fairy lights"
+                  width="896"
+                  height="1200"
+                  loading="lazy"
+                  class="collect-card__img"
+                />
+                <span class="collect-card__badge">Edition 06</span>
+              </div>
+              <div class="collect-card__body">
+                <span class="collect-card__category">Garlandry</span>
+                <h3 class="collect-card__title">Noël Frosted Wreath</h3>
+                <p class="collect-card__desc">Blue spruce, frosted eucalyptus &amp; crimson velvet laced with warm fireflies.</p>
+                <button type="button" class="collect-card__cta" data-open-piece="5">
+                  <span>Discover Piece</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: INTERACTIVE CHRISTMAS EXPERIENCE
+         ================================================================ -->
+    <section id="experience" class="experience section-pad" aria-labelledby="experience-title">
+      <div id="experience-glow" class="experience__cursor-glow" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="experience__header">
+          <p class="eyebrow">Interactive Midnight Stage</p>
+          <h2 id="experience-title" class="section-heading" data-split="words">
+            TOUCH THE <em>LIGHTS</em> &amp; UNWRAP A WISH
+          </h2>
+          <p class="experience__intro">
+            Play the illuminated Christmas garland below or open each velvet keepsake parcel to reveal
+            a hidden festive blessing.
+          </p>
+        </div>
+
+        <!-- Interactive Glowing String Lights & Ornaments -->
+        <div class="garland-stage glass-panel" aria-label="Interactive glowing Christmas lights">
+          <svg class="garland-stage__wire" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 18 Q250 78 500 26 T1000 18" fill="none" stroke="rgba(242,203,109,0.42)" stroke-width="1.5" />
+          </svg>
+          <div class="garland-bulbs" role="group" aria-label="Interactive glowing fairy lights">
+            <button type="button" class="garland-node is-lit" data-note="523.25" data-color="gold" aria-label="Golden light C5">
+              <span class="garland-node__cord"></span>
+              <span class="garland-node__bulb"></span>
+            </button>
+            <button type="button" class="garland-node is-lit" data-note="587.33" data-color="ice" aria-label="Icy light D5">
+              <span class="garland-node__cord"></span>
+              <span class="garland-node__bulb"></span>
+            </button>
+            <button type="button" class="garland-node is-lit" data-note="659.25" data-color="crimson" aria-label="Crimson light E5">
+              <span class="garland-node__cord"></span>
+              <span class="garland-node__bulb"></span>
+            </button>
+            <button type="button" class="garland-node is-lit" data-note="698.46" data-color="gold" aria-label="Golden light F5">
+              <span class="garland-node__cord"></span>
+              <span class="garland-node__bulb"></span>
+            </button>
+            <button type="button" class="garland-node is-lit" data-note="783.99" data-color="ice" aria-label="Icy light G5">
+              <span class="garland-node__cord"></span>
+              <span class="garland-node__bulb"></span>
+            </button>
+            <button type="button" class="garland-node is-lit" data-note="880.00" data-color="crimson" aria-label="Crimson light A5">
+              <span class="garland-node__cord"></span>
+              <span class="garland-node__bulb"></span>
+            </button>
+            <button type="button" class="garland-node is-lit" data-note="987.77" data-color="gold" aria-label="Golden light B5">
+              <span class="garland-node__cord"></span>
+              <span class="garland-node__bulb"></span>
+            </button>
+            <button type="button" class="garland-node is-lit" data-note="1046.50" data-color="ice" aria-label="Icy light C6">
+              <span class="garland-node__cord"></span>
+              <span class="garland-node__bulb"></span>
+            </button>
+          </div>
+          <div class="garland-stage__controls">
+            <span class="garland-stage__tip">Tap or hover bulbs to ripple starlight</span>
+            <button id="ripple-lights-btn" type="button" class="pill-toggle">
+              <span class="pill-toggle__dot" aria-hidden="true"></span>
+              <span>Play Melody Wave</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Gift Boxes Status -->
+        <div class="gift-toolbar">
+          <span id="gifts-counter" class="gift-toolbar__status">Unwrapped Wishes: 0 / 4</span>
+          <button id="reset-gifts-btn" type="button" class="gift-toolbar__reset" hidden>
+            Re-wrap All Gifts
+          </button>
+        </div>
+
+        <!-- 4 Sculpted Interactive SVG Gift Boxes -->
+        <div class="gift-grid">
+          <!-- Gift 1 -->
+          <button
+            type="button"
+            class="gift-box glass-panel"
+            data-gift-id="0"
+            data-cursor-label="Open Gift"
+            aria-label="Open Crimson Velvet Gift Box"
+          >
+            <div class="gift-box__halo gift-box__halo--crimson" aria-hidden="true"></div>
+            <svg class="gift-box__svg" viewBox="0 0 180 180" aria-hidden="true">
+              <g class="gift-box__base">
+                <rect x="34" y="82" width="112" height="76" rx="8" fill="#8d1327" stroke="#f2cb6d" stroke-width="1.4" />
+                <rect x="81" y="82" width="18" height="76" fill="#f2cb6d" />
+                <rect x="34" y="112" width="112" height="14" fill="rgba(255,240,184,0.22)" />
+              </g>
+              <g class="gift-box__lid">
+                <rect x="26" y="64" width="128" height="24" rx="6" fill="#ae1a32" stroke="#ffe69a" stroke-width="1.4" />
+                <rect x="81" y="64" width="18" height="24" fill="#ffe69a" />
+                <path d="M90 64 C68 42, 46 48, 56 64 Z" fill="#f2cb6d" stroke="#fff0b8" stroke-width="1.1" />
+                <path d="M90 64 C112 42, 134 48, 124 64 Z" fill="#f2cb6d" stroke="#fff0b8" stroke-width="1.1" />
+                <circle cx="90" cy="63" r="6" fill="#fff0b8" />
+              </g>
+            </svg>
+            <span class="gift-box__tag">Parcel I</span>
+            <h3 class="gift-box__name">Crimson Velvet</h3>
+            <span class="gift-box__cta">Click to Unwrap</span>
+          </button>
+
+          <!-- Gift 2 -->
+          <button
+            type="button"
+            class="gift-box glass-panel"
+            data-gift-id="1"
+            data-cursor-label="Open Gift"
+            aria-label="Open Midnight Sapphire Gift Box"
+          >
+            <div class="gift-box__halo gift-box__halo--ice" aria-hidden="true"></div>
+            <svg class="gift-box__svg" viewBox="0 0 180 180" aria-hidden="true">
+              <g class="gift-box__base">
+                <rect x="34" y="82" width="112" height="76" rx="8" fill="#0f2b5c" stroke="#9ed4ff" stroke-width="1.4" />
+                <rect x="81" y="82" width="18" height="76" fill="#9ed4ff" />
+                <rect x="34" y="112" width="112" height="14" fill="rgba(223,238,255,0.22)" />
+              </g>
+              <g class="gift-box__lid">
+                <rect x="26" y="64" width="128" height="24" rx="6" fill="#173e82" stroke="#dfeeff" stroke-width="1.4" />
+                <rect x="81" y="64" width="18" height="24" fill="#dfeeff" />
+                <path d="M90 64 C68 42, 46 48, 56 64 Z" fill="#9ed4ff" stroke="#f7faff" stroke-width="1.1" />
+                <path d="M90 64 C112 42, 134 48, 124 64 Z" fill="#9ed4ff" stroke="#f7faff" stroke-width="1.1" />
+                <circle cx="90" cy="63" r="6" fill="#f7faff" />
+              </g>
+            </svg>
+            <span class="gift-box__tag">Parcel II</span>
+            <h3 class="gift-box__name">Sapphire Frost</h3>
+            <span class="gift-box__cta">Click to Unwrap</span>
+          </button>
+
+          <!-- Gift 3 -->
+          <button
+            type="button"
+            class="gift-box glass-panel"
+            data-gift-id="2"
+            data-cursor-label="Open Gift"
+            aria-label="Open Champagne Starlight Gift Box"
+          >
+            <div class="gift-box__halo gift-box__halo--gold" aria-hidden="true"></div>
+            <svg class="gift-box__svg" viewBox="0 0 180 180" aria-hidden="true">
+              <g class="gift-box__base">
+                <rect x="34" y="82" width="112" height="76" rx="8" fill="#8b6220" stroke="#fff0b8" stroke-width="1.4" />
+                <rect x="81" y="82" width="18" height="76" fill="#9e172c" />
+                <rect x="34" y="112" width="112" height="14" fill="rgba(255,240,184,0.22)" />
+              </g>
+              <g class="gift-box__lid">
+                <rect x="26" y="64" width="128" height="24" rx="6" fill="#b98632" stroke="#fff0b8" stroke-width="1.4" />
+                <rect x="81" y="64" width="18" height="24" fill="#d9263e" />
+                <path d="M90 64 C68 42, 46 48, 56 64 Z" fill="#d9263e" stroke="#fff0b8" stroke-width="1.1" />
+                <path d="M90 64 C112 42, 134 48, 124 64 Z" fill="#d9263e" stroke="#fff0b8" stroke-width="1.1" />
+                <circle cx="90" cy="63" r="6" fill="#fff0b8" />
+              </g>
+            </svg>
+            <span class="gift-box__tag">Parcel III</span>
+            <h3 class="gift-box__name">Gilded Starlight</h3>
+            <span class="gift-box__cta">Click to Unwrap</span>
+          </button>
+
+          <!-- Gift 4 -->
+          <button
+            type="button"
+            class="gift-box glass-panel"
+            data-gift-id="3"
+            data-cursor-label="Open Gift"
+            aria-label="Open Emerald Pine Gift Box"
+          >
+            <div class="gift-box__halo gift-box__halo--emerald" aria-hidden="true"></div>
+            <svg class="gift-box__svg" viewBox="0 0 180 180" aria-hidden="true">
+              <g class="gift-box__base">
+                <rect x="34" y="82" width="112" height="76" rx="8" fill="#0e3a30" stroke="#f2cb6d" stroke-width="1.4" />
+                <rect x="81" y="82" width="18" height="76" fill="#f2cb6d" />
+                <rect x="34" y="112" width="112" height="14" fill="rgba(158,212,255,0.2)" />
+              </g>
+              <g class="gift-box__lid">
+                <rect x="26" y="64" width="128" height="24" rx="6" fill="#175446" stroke="#fff0b8" stroke-width="1.4" />
+                <rect x="81" y="64" width="18" height="24" fill="#ffe69a" />
+                <path d="M90 64 C68 42, 46 48, 56 64 Z" fill="#f2cb6d" stroke="#fff0b8" stroke-width="1.1" />
+                <path d="M90 64 C112 42, 134 48, 124 64 Z" fill="#f2cb6d" stroke="#fff0b8" stroke-width="1.1" />
+                <circle cx="90" cy="63" r="6" fill="#fff0b8" />
+              </g>
+            </svg>
+            <span class="gift-box__tag">Parcel IV</span>
+            <h3 class="gift-box__name">Emerald Pine</h3>
+            <span class="gift-box__cta">Click to Unwrap</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated SVG Constellation Divider -->
+    <div class="section-divider" aria-hidden="true">
+      <svg class="section-divider__svg" viewBox="0 0 760 46">
+        <path class="section-divider__path" d="M12 23 Q190 4 380 23 T748 23" />
+        <path class="section-divider__star" d="M380 8 L383.5 19.5 L395 23 L383.5 26.5 L380 38 L376.5 26.5 L365 23 L376.5 19.5 Z" />
+      </svg>
+    </div>
+
+    <!-- ================================================================
+         SECTION 5: CHRISTMAS COUNTDOWN
+         ================================================================ -->
+    <section id="countdown" class="countdown section-pad" aria-labelledby="countdown-title">
+      <!-- Orbital Celestial SVG Ring -->
+      <div class="countdown__orbit-wrap" aria-hidden="true">
+        <svg class="countdown__orbit-svg" viewBox="0 0 600 600">
+          <circle class="orbit-ring orbit-ring--outer" cx="300" cy="300" r="272" />
+          <circle class="orbit-ring orbit-ring--inner" cx="300" cy="300" r="218" />
+          <path
+            class="orbit-star"
+            d="M300 18 L304 30 L316 34 L304 38 L300 50 L296 38 L284 34 L296 30 Z"
+          />
+          <path
+            class="orbit-star"
+            d="M300 550 L304 562 L316 566 L304 570 L300 582 L296 570 L284 566 L296 562 Z"
+          />
+        </svg>
+      </div>
+
+      <div class="container countdown__inner">
+        <p class="eyebrow">Celestial Timepiece</p>
+        <h2 id="countdown-title" class="section-heading countdown__heading" data-split="words">
+          UNTIL THE <em>STARLIGHT</em> ARRIVES
+        </h2>
+        <p id="countdown-target" class="countdown__target">Next Celebration &middot; December 25</p>
+
+        <div class="countdown__grid" role="timer" aria-live="off">
+          <div class="time-card glass-panel">
+            <div class="time-card__window">
+              <span id="cd-days" class="time-card__value">00</span>
+            </div>
+            <span class="time-card__label">Days</span>
+          </div>
+
+          <span class="countdown__sep" aria-hidden="true">:</span>
+
+          <div class="time-card glass-panel">
+            <div class="time-card__window">
+              <span id="cd-hours" class="time-card__value">00</span>
+            </div>
+            <span class="time-card__label">Hours</span>
+          </div>
+
+          <span class="countdown__sep" aria-hidden="true">:</span>
+
+          <div class="time-card glass-panel">
+            <div class="time-card__window">
+              <span id="cd-minutes" class="time-card__value">00</span>
+            </div>
+            <span class="time-card__label">Minutes</span>
+          </div>
+
+          <span class="countdown__sep" aria-hidden="true">:</span>
+
+          <div class="time-card glass-panel">
+            <div class="time-card__window">
+              <span id="cd-seconds" class="time-card__value">00</span>
+            </div>
+            <span class="time-card__label">Seconds</span>
+          </div>
+        </div>
+
+        <p id="countdown-status" class="countdown__status">
+          Every second draws winter closer to midnight wonder.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 6: FINAL CHRISTMAS CELEBRATION
+         ================================================================ -->
+    <section id="celebration" class="celebration" aria-labelledby="celebration-title">
+      <div class="celebration__backdrop">
+        <img
+          src="assets/celebration-bg.webp"
+          alt="Enchanted snow-blanketed pine clearing under northern lights and golden lantern trails"
+          width="1376"
+          height="768"
+          loading="lazy"
+          class="celebration__bg-img"
+        />
+        <div class="celebration__overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="container celebration__inner">
+        <!-- Illuminated Crest Tree SVG -->
+        <div class="celebration__crest" aria-hidden="true">
+          <svg class="celebration__crest-svg" viewBox="0 0 120 140" fill="none">
+            <path
+              class="celebration__tree-path"
+              d="M60 18 L86 58 L72 56 L96 90 L78 88 L104 118 Q60 126 16 118 L42 88 L24 90 L48 56 L34 58 Z"
+              stroke="url(#tree-gold-stroke)"
+              stroke-width="1.8"
+              fill="rgba(242, 203, 109, 0.08)"
+            />
+            <path
+              d="M60 4 L63 13 L72 16 L63 19 L60 28 L57 19 L48 16 L57 13 Z"
+              fill="#fff0b8"
+            />
+          </svg>
+        </div>
+
+        <p class="eyebrow">The Solstice Blessing</p>
+        <h2 id="celebration-title" class="celebration__title" data-split="words">
+          MAY YOUR CHRISTMAS BE FILLED WITH <em>MAGIC</em>
+        </h2>
+        <p class="celebration__subtext">
+          May every lantern glow warmly, every snowfall carry quiet peace, and every hearth shine
+          with joy throughout the winter night.
+        </p>
+
+        <div class="celebration__actions">
+          <button
+            id="celebrate-btn"
+            type="button"
+            class="btn-magnetic btn-magnetic--gold"
+            data-cursor-label="Celebrate"
+          >
+            <span class="btn-magnetic__inner">
+              <span>CELEBRATE THE MAGIC</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8Z" />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <p id="celebrate-toast" class="celebration__toast" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       SECTION 7: ELEGANT FOOTER
+       ================================================================ -->
+  <footer id="footer" class="site-footer">
+    <div class="site-footer__snow-crest" aria-hidden="true"></div>
+
+    <div class="container site-footer__inner">
+      <div class="site-footer__ornament" aria-hidden="true">
+        <svg width="140" height="36" viewBox="0 0 140 36" fill="none">
+          <path d="M8 18 H52 M88 18 H132" stroke="rgba(242,203,109,0.45)" stroke-width="1" />
+          <circle cx="70" cy="18" r="11" stroke="rgba(158,212,255,0.45)" stroke-width="1" stroke-dasharray="2 3" />
+          <path d="M70 8 L72.6 15.4 L80 18 L72.6 20.6 L70 28 L67.4 20.6 L60 18 L67.4 15.4 Z" fill="#fff0b8" />
+        </svg>
+      </div>
+
+      <p class="site-footer__brand">Lumière de Noël</p>
+      <p class="site-footer__tagline">A Winter Wonderland Digital Atelier &middot; Crafted with Starlight &amp; Snow</p>
+
+      <div class="site-footer__socials" aria-label="Social media links">
+        <a href="#celebration" class="social-icon" aria-label="Share on Instagram" data-scroll-to="#hero">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <a href="#collection" class="social-icon" aria-label="Explore Pinterest lookbook" data-scroll-to="#collection">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M10 19l1.8-6.5M12 8c-2 0-3.5 1.5-3.5 3.4 0 1.2.6 2.1 1.4 2.4M12 8c2.2 0 3.6 1.6 3.6 3.7 0 2.5-1.5 4.2-3.4 4.2-.8 0-1.4-.4-1.7-.9" />
+          </svg>
+        </a>
+        <a href="#experience" class="social-icon" aria-label="Share on X" data-scroll-to="#experience">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 4l16 16M20 4L4 20" />
+          </svg>
+        </a>
+        <a href="#story" class="social-icon" aria-label="View design showcase" data-scroll-to="#story">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8.5 3.8c3.4 4.2 5.4 8.7 6.3 16.4M3.3 10.6c5.8.2 11.4-.6 16.4-2.8M5.2 18c3.6-3.7 8.4-5.6 15.5-4.7" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p class="site-footer__copy">
+          &copy; <span id="footer-year">2026</span> Lumière de Noël. All Holiday Magic Reserved.
+        </p>
+        <button type="button" class="site-footer__top" data-scroll-to="#hero">
+          <span>Return to Starlight</span>
+          <span aria-hidden="true">&uarr;</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       FROSTED GLASS SURPRISE / PIECE MODAL
+       ================================================================ -->
+  <div
+    id="surprise-modal"
+    class="surprise-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div class="surprise-modal__backdrop" data-close-modal></div>
+    <div class="surprise-modal__card glass-panel">
+      <button type="button" class="surprise-modal__close" data-close-modal aria-label="Close surprise window">
+        &times;
+      </button>
+      <div id="modal-media-wrap" class="surprise-modal__media" hidden>
+        <img id="modal-img" src="" alt="" width="896" height="1200" />
+      </div>
+      <div class="surprise-modal__content">
+        <span id="modal-eyebrow" class="eyebrow">Holiday Blessing</span>
+        <h3 id="modal-title" class="surprise-modal__title">A Gift of Quiet Starlight</h3>
+        <p id="modal-message" class="surprise-modal__message"></p>
+        <p id="modal-quote" class="surprise-modal__quote"></p>
+        <div class="surprise-modal__actions">
+          <button id="modal-spark-btn" type="button" class="btn-magnetic btn-magnetic--gold">
+            <span class="btn-magnetic__inner">Scatter Golden Snow</span>
+          </button>
+          <button type="button" class="surprise-modal__dismiss" data-close-modal>
+            Continue Exploring
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP + ScrollTrigger + ScrollToPlugin + Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollToPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+
+  <!-- Modular Experience Scripts -->
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/cursor.js"></script>
+  <script defer src="js/countdown.js"></script>
+  <script defer src="js/interactions.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

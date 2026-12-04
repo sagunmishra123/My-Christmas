@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Lumière de Noël — Ambient Keyframes & Reduced Motion Safeguards
+   ========================================================================== */
+
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.02);
+  }
+}
+
+@keyframes ornamentSway {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+.hanging-ornament:nth-child(1) {
+  animation: ornamentSway 5.6s ease-in-out infinite;
+}
+
+.hanging-ornament:nth-child(2) {
+  animation: ornamentSway 6.8s ease-in-out -1.8s infinite;
+}
+
+.hanging-ornament:nth-child(3) {
+  animation: ornamentSway 5.1s ease-in-out -3.1s infinite;
+}
+
+@keyframes giftFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.gift-box:nth-child(odd) .gift-box__svg {
+  animation: giftFloat 4.8s ease-in-out infinite;
+}
+
+.gift-box:nth-child(even) .gift-box__svg {
+  animation: giftFloat 5.4s ease-in-out -2.2s infinite;
+}
+
+.gift-box:hover .gift-box__svg {
+  animation-play-state: paused;
+}
+
+/* Celebration active glow state */
+.celebration.is-celebrating .celebration__crest-svg {
+  filter: drop-shadow(0 0 34px rgba(255, 240, 184, 0.95));
+  transition: filter 0.6s ease;
+}
+
+/* ==========================================================================
+   Accessibility: Respect prefers-reduced-motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ambient-aurora {
+    animation: none;
+  }
+
+  .hanging-ornament,
+  .gift-box__svg {
+    animation: none !important;
+  }
+
+  .story__img {
+    height: 100%;
+    transform: none;
+  }
+}
